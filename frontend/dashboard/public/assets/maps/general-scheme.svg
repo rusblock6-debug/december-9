@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <style>
+      .outline { fill: none; stroke: #d9d9d9; stroke-width: 12; }
+      .area { fill: #f6f6f6; stroke: #c8c8c8; stroke-width: 4; }
+      .path { fill: none; stroke: #e2924d; stroke-width: 14; stroke-dasharray: 14 14; }
+      .label { font: 24px "Inter", sans-serif; fill: #404040; font-weight: 600; }
+      .marker { fill: rgba(255, 115, 64, 0.35); stroke: #ff6b35; stroke-width: 4; }
+    </style>
+  </defs>
+
+  <rect class="outline" x="40" y="40" width="1520" height="820" rx="32" />
+
+  <path class="area" d="M220 160 L420 140 L600 200 L580 380 L360 500 L240 460 Z" />
+  <path class="area" d="M660 130 L940 110 L1050 190 L1010 420 L760 460 L660 320 Z" />
+  <path class="area" d="M1120 150 L1430 140 L1510 340 L1460 520 L1240 500 L1110 320 Z" />
+  <path class="area" d="M400 520 L620 500 L780 580 L760 760 L520 820 L400 720 Z" />
+  <path class="area" d="M830 520 L1040 520 L1200 600 L1200 780 L920 820 L820 640 Z" />
+
+  <path class="path" d="M540 330 C700 360 780 390 860 470" />
+  <path class="path" d="M860 470 C960 520 1080 540 1230 520" />
+  <path class="path" d="M760 460 C740 580 720 620 660 700" />
+
+  <circle class="marker" cx="780" cy="410" r="26" />
+  <circle class="marker" cx="1100" cy="260" r="26" />
+  <circle class="marker" cx="540" cy="230" r="26" />
+  <circle class="marker" cx="940" cy="500" r="26" />
+  <circle class="marker" cx="880" cy="640" r="26" />
+  <circle class="marker" cx="1050" cy="660" r="26" />
+  <circle class="marker" cx="650" cy="640" r="26" />
+  <circle class="marker" cx="720" cy="540" r="26" />
+  <circle class="marker" cx="520" cy="720" r="26" />
+  <circle class="marker" cx="1240" cy="660" r="26" />
+
+  <text class="label" x="70" y="110">Общая схема</text>
+</svg>
+
+
+
+
+

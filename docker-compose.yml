@@ -1,0 +1,103 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dashboard-postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./infrastructure/postgres/data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: dashboard-redis
+    ports:
+      - "6379:6379"
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: dashboard-auth-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/auth_db
+      REDIS_URL: redis://redis:6379/0
+      ACCESS_TOKEN_SECRET: change-me
+      REFRESH_TOKEN_SECRET: change-me-too
+      OBJECT_EVENT_CHANNEL: objects.events
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/auth-service/app:/app/app
+      - ./services/auth-service/alembic:/app/alembic
+
+  object-service:
+    build: ./services/object-service
+    container_name: dashboard-object-service
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/object_db
+      REDIS_URL: redis://redis:6379/1
+      OBJECT_EVENT_CHANNEL: objects.events
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "true"
+      MAP_UPLOAD_DIR: /app/uploads/maps
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./services/object-service/app:/app/app
+      - ./services/object-service/alembic:/app/alembic
+      - maps_assets:/app/uploads/maps
+
+  gateway:
+    build: ./gateway
+    container_name: dashboard-gateway
+    depends_on:
+      auth-service:
+        condition: service_started
+      object-service:
+        condition: service_started
+      redis:
+        condition: service_started
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:8000/api
+      OBJECT_SERVICE_URL: http://object-service:8001/api
+      REDIS_URL: redis://redis:6379/2
+      REDIS_CHANNEL_PREFIX: dashboard
+      OBJECTS_CHANNEL: objects.events
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend/dashboard
+    container_name: dashboard-frontend
+    depends_on:
+      gateway:
+        condition: service_started
+    environment:
+      VITE_GATEWAY_URL: http://gateway:8080
+    ports:
+      - "5173:5173"
+
+volumes:
+  maps_assets:
+

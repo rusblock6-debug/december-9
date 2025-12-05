@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+.env*
+.DS_Store
+
+# Critical: exclude lock file to regenerate for target platform
+package-lock.json
+
+

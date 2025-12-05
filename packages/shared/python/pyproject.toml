@@ -1,0 +1,17 @@
+[project]
+name = "dashboard-shared"
+version = "0.1.0"
+description = "Shared DTOs and utilities for dashboard services."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared*"]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+

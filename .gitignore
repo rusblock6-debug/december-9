@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.env
+.venv
+venv/
+env/
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Alembic generated files
+services/*/alembic/versions/*.pyc
+
+.cursor/
+
+*.xlsx
+scripts/
+
+# Database backups and data
+backups/
+infrastructure/postgres/data/

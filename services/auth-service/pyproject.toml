@@ -1,0 +1,40 @@
+[project]
+name = "dashboard-auth-service"
+version = "0.1.0"
+description = "Authentication and authorization microservice for the construction dashboard."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.30",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.1",
+    "alembic>=1.13.1",
+    "psycopg[binary]>=3.1.19",
+    "redis>=5.0.4",
+    "email-validator>=2.1.1",
+    "bcrypt==4.0.1",
+    "passlib[bcrypt]>=1.7.4",
+    "python-jose[cryptography]>=3.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4.4",
+    "mypy>=1.10.0",
+]
+
+[tool.uvicorn]
+app = "app.main:app"
+host = "0.0.0.0"
+port = 8000
+reload = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
